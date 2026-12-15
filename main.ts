@@ -27,8 +27,14 @@ const caps: DossierCaps = {
 };
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-  console.log('dossier.json written');
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  const bytes = Buffer.byteLength(dossier);
+  console.log(`dossier.json written (${bytes} bytes, cap ${1.5 * 1024 * 1024})`);
+  if (bytes > 1.5 * 1024 * 1024) {
+    console.error('main.ts: dossier.json is over the 1.5 MiB gate cap');
+    process.exitCode = 1;
+  }
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(`main.ts: no dossier.json written: ${err.message}`);

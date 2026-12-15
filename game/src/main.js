@@ -156,6 +156,7 @@ function showSelect() {
     const locked = i >= game.unlocked;
     card.disabled = locked;
     card.innerHTML =
+      `<span class="card-thumb">${paintScene(level, level.objects, `card${i}`)}</span>` +
       `<span class="card-num">${i + 1}</span><span class="card-name">${level.name}</span>` +
       `<span class="card-meta">${level.diffs.length} differences · ${formatClock(level.time)}</span>` +
       `<span class="card-stars">${locked ? 'Locked' : starsText(game.stars[i] || 0)}</span>`;

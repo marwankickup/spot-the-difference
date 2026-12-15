@@ -177,6 +177,16 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 .level-card:hover:not(:disabled) { background: #3a4870; }
 
+.card-thumb { display: block; width: 100%; border-radius: 6px; overflow: hidden; }
+.card-thumb svg { display: block; width: 100%; height: auto; }
+
+.found-mark { animation: mark-pop 0.35s ease-out; }
+
+@keyframes mark-pop {
+  from { stroke-width: 11; stroke-opacity: 0.4; }
+  to { stroke-width: 5; stroke-opacity: 1; }
+}
+
 .card-num { font-size: 20px; font-weight: 800; color: #ffd94d; }
 .card-name { font-weight: 700; }
 .card-meta { font-size: 12px; color: #b9c6e4; }

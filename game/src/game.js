@@ -105,12 +105,16 @@ function finishLevel(game, won) {
   if (won) {
     const timeBonus = Math.round(game.secondsLeft) * 2;
     game.score += timeBonus;
+    if (game.misses === 0) game.score += 150; // flawless hunt bonus
     const frac = game.secondsLeft / game.level.time;
     const stars = frac > 0.45 ? 3 : frac > 0.2 ? 2 : 1;
     game.stars[game.levelIndex] = Math.max(game.stars[game.levelIndex] || 0, stars);
     game.unlocked = Math.max(game.unlocked, Math.min(LEVELS.length, game.levelIndex + 2));
     game.screen = 'complete';
-    game.message = `Level complete! Time bonus +${timeBonus}`;
+    game.message =
+      game.misses === 0
+        ? `Flawless! Time bonus +${timeBonus}, clean-hunt bonus +150`
+        : `Level complete! Time bonus +${timeBonus}`;
   } else {
     game.screen = 'failed';
     game.message = `Out of time — ${remaining(game)} still hiding`;
