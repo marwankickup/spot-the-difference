@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Double Take</h1>
+    <span id="level-title" class="level-title">Sunny Park</span>
+  </div>
+  <div class="hud">
+    <div class="hud-cell"><span class="hud-label">Time</span><span id="clock">2:30</span></div>
+    <div class="hud-cell"><span class="hud-label">Score</span><span id="score">0</span></div>
+    <div class="hud-cell"><span class="hud-label">Hunt</span><span id="left-count">5 left</span></div>
+    <div class="hud-cell streak-cell"><span id="streak"></span></div>
+  </div>
+  <div class="actions">
+    <button id="hint-btn" type="button">Hint (3)</button>
+    <button id="restart-btn" type="button">Restart</button>
+    <button id="select-btn" type="button">Levels</button>
+  </div>
+</header>
+<div class="progress-track"><div id="progress"></div></div>
+<p id="message" class="message">Find the differences</p>
+<main class="stage">
+  <figure class="panel" id="panel-a">
+    <div class="scene"></div>
+    <svg class="marks" viewBox="0 0 640 480" preserveAspectRatio="none"><g id="marks-a"></g></svg>
+    <figcaption>Picture A</figcaption>
+  </figure>
+  <figure class="panel" id="panel-b">
+    <div class="scene"></div>
+    <svg class="marks" viewBox="0 0 640 480" preserveAspectRatio="none"><g id="marks-b"></g></svg>
+    <figcaption>Picture B</figcaption>
+  </figure>
+</main>
+<footer class="help">
+  Click a difference on either picture. Wrong clicks cost 5 seconds.
+  Keys: arrows move the ring, Enter guesses, Tab switches picture, H hints.
+  Hover to zoom with the lens.
+</footer>
+<section id="select-screen" class="sheet" hidden>
+  <h2>Choose a hunt</h2>
+  <p>Ten scenes, five to nine differences each. Finish one to unlock the next.</p>
+  <div id="level-grid" class="level-grid"></div>
+</section>
+<section id="overlay" class="sheet" hidden>
+  <h2 id="overlay-title">Level Complete!</h2>
+  <div id="overlay-body"></div>
+  <div id="overlay-buttons" class="overlay-buttons"></div>
+</section>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
